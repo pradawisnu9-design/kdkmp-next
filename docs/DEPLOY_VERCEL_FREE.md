@@ -16,6 +16,8 @@ Migration Laravel yang diperiksa tidak mengaktifkan Row Level Security (RLS) ata
 
 **Jangan deploy ke data nyata sebelum pemeriksaan RLS dan GRANT pada seluruh tabel `public` selesai.** Pengaktifan RLS/policy membutuhkan perubahan database dan tidak dilakukan oleh aplikasi ini; minta persetujuan terpisah sebelum menerapkannya. Jangan menaruh service-role key pada variabel `NEXT_PUBLIC_*`.
 
+Untuk mengaktifkan menu E-Arsip Digital, tinjau lalu jalankan `docs/E_ARSIP_SUPABASE.sql` secara manual pada project Supabase yang benar. Script menambahkan `document_type` dan `document_number` ke tabel `public.documents`, memperluas `file_path` agar dapat menyimpan URL, dan membuat/menjaga bucket `kdkmp-documents` tetap privat. Tidak ada data/tabel yang dihapus. Dokumen lama tidak diberi jenis secara otomatis dan karena itu belum masuk daftar Surat Masuk atau Surat Keluar. Upload dibatasi 10 MB; unduhan file memakai signed URL 10 menit yang dibuat server setelah pemeriksaan tenant.
+
 ## 2. Push dan buat project Vercel
 
 1. Push folder `kdkmp_manager_dashboard_nextjs` ke GitHub, atau import repository lalu atur **Root Directory** Vercel ke folder tersebut.
@@ -63,6 +65,8 @@ Untuk tes lokal, isi `WHATSAPP_SIMULATION_ENABLED=true` hanya pada `.env.local` 
 ## 5. Pemeriksaan sebelum go-live
 
 - [ ] RLS dan GRANT untuk tabel `public` telah diaudit; policy tenant telah disetujui dan diterapkan melalui prosedur database terpisah.
+- [ ] `docs/E_ARSIP_SUPABASE.sql` telah ditinjau dan dijalankan jika menu E-Arsip Digital digunakan.
+- [ ] Bucket `kdkmp-documents` berstatus privat; akses file melalui server dan signed URL saja.
 - [ ] Email Supabase Auth sudah terverifikasi dan cocok dengan user aktif di `public.users`.
 - [ ] `SUPABASE_SERVICE_ROLE_KEY` hanya tersedia di server Vercel dan tidak pernah dikirim ke browser.
 - [ ] Tidak ada registrasi publik atau mekanisme yang menerima role dari input pengguna.

@@ -92,6 +92,23 @@ export type IncomingMessage = {
   updated_at: string | null;
 };
 
+export type ArchiveDocument = {
+  id: number;
+  organization_id: number;
+  kdkmp_id: number;
+  created_by: number;
+  document_type: string | null;
+  document_number: string | null;
+  title: string;
+  description: string | null;
+  category: string;
+  file_path: string;
+  document_date: string | null;
+  status: string;
+  created_at: string | null;
+  updated_at: string | null;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -117,6 +134,7 @@ export type Database = {
         IncomingMessage,
         Omit<IncomingMessage, "id">
       >;
+      documents: Table<ArchiveDocument, Omit<ArchiveDocument, "id">>;
       whatsapp_sender_mappings: Table<{
         id: number;
         sender_wa_id: string;

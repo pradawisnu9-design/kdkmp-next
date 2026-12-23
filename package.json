@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/message-parser.test.ts src/lib/whatsapp-security.test.ts src/lib/whatsapp-payload.test.ts src/lib/tenant-access.test.ts src/lib/rate-limit.test.ts"
+    "test": "node --test src/lib/message-parser.test.ts src/lib/whatsapp-security.test.ts src/lib/whatsapp-payload.test.ts src/lib/tenant-access.test.ts src/lib/rate-limit.test.ts src/lib/document-upload.test.ts src/lib/archive-filters.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

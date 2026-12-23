@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { AppContext } from "@/lib/auth/session";
-import type { IncomingMessage, Kdkmp, LinkRecord, Task } from "@/lib/db.types";
+import type { ArchiveDocument, IncomingMessage, Kdkmp, LinkRecord, Task } from "@/lib/db.types";
 
 export async function getAccessibleKdkmps(context: AppContext): Promise<Kdkmp[]> {
   let query = context.supabase
@@ -92,5 +92,38 @@ export async function getIncomingMessages(
 
   const { data, error } = await query;
   if (error) throw new Error("Unable to load incoming WhatsApp messages.");
+  return data ?? [];
+}
+
+export async function getArchiveDocuments(
+  context: AppContext,
+  documentType: "incoming" | "outgoing",
+): Promise<ArchiveDocument[]> {
+  let query = context.supabase
+    .from("documents")
+    .select("id,organization_id,kdkmp_id,created_by,document_type,document_number,title,description,category,file_path,document_date,status,created_at,updated_at")
+    .eq("document_type", documentType)
+    .eq("status", "aktif")
+    .order("document_date", { ascending: false });
+
+  if (context.profile.organization_id !== null) {
+    query = query.eq("organization_id", context.profile.organization_id);
+  } else if (context.profile.role !== "super_admin") {
+    return [];
+  }
+  if (context.unitIds !== null) {
+    if (context.unitIds.length === 0) return [];
+    query = query.in("kdkmp_id", context.unitIds);
+  }
+
+  const { data, error } = await query;
+  if (error) {
+    const databaseCode = error.code ?? "unknown";
+    console.error("Failed to load archive documents.", { databaseCode });
+    if (error.code === "42703") {
+      throw new Error("Skema E-Arsip belum diterapkan. Jalankan docs/E_ARSIP_SUPABASE.sql pada project Supabase yang benar.");
+    }
+    throw new Error(`Arsip surat tidak dapat dimuat (kode database ${databaseCode}).`);
+  }
   return data ?? [];
 }

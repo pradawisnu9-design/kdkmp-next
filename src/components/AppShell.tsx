@@ -9,6 +9,12 @@ const navigation = [
   { href: "/inbox", label: "Inbox WhatsApp", glyph: "W" },
 ];
 
+const archiveNavigation = [
+  { href: "/archive/incoming", label: "Surat Masuk", glyph: "SM" },
+  { href: "/archive/outgoing", label: "Surat Keluar", glyph: "SK" },
+  { href: "/archive/new", label: "Tambah Dokumen", glyph: "+" },
+];
+
 const roleLabels: Record<string, string> = {
   super_admin: "Super Admin",
   area_admin: "Admin Wilayah",
@@ -37,6 +43,19 @@ export function AppShell({
               className="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50 transition hover:bg-white/10"
             >
               <span className="grid size-7 place-items-center rounded-lg bg-white/10 text-xs font-bold">{item.glyph}</span>
+              {item.label}
+            </Link>
+          ))}
+          <div className="hidden px-3 pt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200 lg:block">
+            E-Arsip Digital
+          </div>
+          {archiveNavigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50 transition hover:bg-white/10"
+            >
+              <span className="grid size-7 place-items-center rounded-lg bg-white/10 text-[10px] font-bold">{item.glyph}</span>
               {item.label}
             </Link>
           ))}
