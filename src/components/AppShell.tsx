@@ -1,0 +1,73 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { logoutAction } from "@/app/actions/auth";
+
+const navigation = [
+  { href: "/", label: "Ringkasan", glyph: "R" },
+  { href: "/tasks", label: "Tugas", glyph: "T" },
+  { href: "/links", label: "Link", glyph: "L" },
+  { href: "/inbox", label: "Inbox WhatsApp", glyph: "W" },
+];
+
+const roleLabels: Record<string, string> = {
+  super_admin: "Super Admin",
+  area_admin: "Admin Wilayah",
+  manager: "Manajer KDKMP",
+};
+
+export function AppShell({
+  user,
+  children,
+}: {
+  user: { name: string; role: string };
+  children: ReactNode;
+}) {
+  return (
+    <div className="min-h-screen lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="flex flex-col border-b border-emerald-950/10 bg-[#123b2b] text-white lg:min-h-screen lg:border-b-0 lg:border-r">
+        <div className="px-5 py-5">
+          <div className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">KDKMP</div>
+          <div className="mt-1 text-lg font-bold">Manager Dashboard</div>
+        </div>
+        <nav className="flex gap-2 overflow-x-auto px-3 pb-3 lg:flex-col lg:px-3 lg:py-4">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50 transition hover:bg-white/10"
+            >
+              <span className="grid size-7 place-items-center rounded-lg bg-white/10 text-xs font-bold">{item.glyph}</span>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-auto hidden border-t border-white/10 p-4 lg:block">
+          <div className="truncate text-sm font-semibold">{user.name}</div>
+          <div className="mt-1 text-xs text-emerald-100">{roleLabels[user.role] ?? user.role}</div>
+          <form action={logoutAction} className="mt-4">
+            <button className="w-full rounded-lg border border-white/20 px-3 py-2 text-left text-sm text-emerald-50 hover:bg-white/10">
+              Keluar
+            </button>
+          </form>
+        </div>
+      </aside>
+      <main className="min-w-0">
+        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-4 sm:px-8">
+          <div className="text-sm font-semibold text-slate-700">Ruang kerja KDKMP</div>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-right sm:block">
+              <span className="block text-sm font-semibold">{user.name}</span>
+              <span className="block text-xs text-slate-500">{roleLabels[user.role] ?? user.role}</span>
+            </span>
+            <form action={logoutAction} className="lg:hidden">
+              <button className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700">
+                Keluar
+              </button>
+            </form>
+          </div>
+        </header>
+        <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-8 sm:py-8">{children}</div>
+      </main>
+    </div>
+  );
+}
