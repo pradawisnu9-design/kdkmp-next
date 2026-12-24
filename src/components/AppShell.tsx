@@ -5,6 +5,7 @@ import { logoutAction } from "@/app/actions/auth";
 const navigation = [
   { href: "/", label: "Ringkasan", glyph: "R" },
   { href: "/tasks", label: "Tugas", glyph: "T" },
+  { href: "/revenue", label: "Input Revenue & HPP", glyph: "Rp" },
   { href: "/links", label: "Link", glyph: "L" },
   { href: "/inbox", label: "Inbox WhatsApp", glyph: "W" },
 ];

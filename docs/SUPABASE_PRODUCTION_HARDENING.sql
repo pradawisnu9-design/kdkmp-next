@@ -21,7 +21,8 @@ BEGIN
     'links',
     'incoming_messages',
     'whatsapp_sender_mappings',
-    'audit_logs'
+    'audit_logs',
+    'kdkmp_daily_financials'
   ]
   LOOP
     IF to_regclass(format('public.%I', table_name)) IS NOT NULL THEN
@@ -99,7 +100,8 @@ WHERE n.nspname = 'public'
     'links',
     'incoming_messages',
     'whatsapp_sender_mappings',
-    'audit_logs'
+    'audit_logs',
+    'kdkmp_daily_financials'
   )
 ORDER BY c.relname;
 
@@ -118,6 +120,7 @@ WHERE table_schema = 'public'
     'links',
     'incoming_messages',
     'whatsapp_sender_mappings',
-    'audit_logs'
+    'audit_logs',
+    'kdkmp_daily_financials'
   )
 ORDER BY table_name, grantee, privilege_type;

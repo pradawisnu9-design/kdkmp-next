@@ -109,6 +109,19 @@ export type ArchiveDocument = {
   updated_at: string | null;
 };
 
+export type DailyFinancial = {
+  id: number;
+  organization_id: number;
+  kdkmp_id: number;
+  created_by: number;
+  updated_by: number;
+  entry_date: string;
+  actual_revenue: number;
+  actual_hpp: number;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -135,6 +148,7 @@ export type Database = {
         Omit<IncomingMessage, "id">
       >;
       documents: Table<ArchiveDocument, Omit<ArchiveDocument, "id">>;
+      kdkmp_daily_financials: Table<DailyFinancial, Omit<DailyFinancial, "id">>;
       whatsapp_sender_mappings: Table<{
         id: number;
         sender_wa_id: string;

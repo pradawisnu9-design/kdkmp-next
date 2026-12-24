@@ -1,7 +1,7 @@
 import "server-only";
 
 import type { AppContext } from "@/lib/auth/session";
-import type { ArchiveDocument, IncomingMessage, Kdkmp, LinkRecord, Task } from "@/lib/db.types";
+import type { ArchiveDocument, DailyFinancial, IncomingMessage, Kdkmp, LinkRecord, Task } from "@/lib/db.types";
 
 export async function getAccessibleKdkmps(context: AppContext): Promise<Kdkmp[]> {
   let query = context.supabase
@@ -124,6 +124,36 @@ export async function getArchiveDocuments(
       throw new Error("Skema E-Arsip belum diterapkan. Jalankan docs/E_ARSIP_SUPABASE.sql pada project Supabase yang benar.");
     }
     throw new Error(`Arsip surat tidak dapat dimuat (kode database ${databaseCode}).`);
+  }
+  return data ?? [];
+}
+
+export async function getDailyFinancialEntries(context: AppContext): Promise<DailyFinancial[]> {
+  let query = context.supabase
+    .from("kdkmp_daily_financials")
+    .select("id,organization_id,kdkmp_id,created_by,updated_by,entry_date,actual_revenue,actual_hpp,created_at,updated_at")
+    .order("entry_date", { ascending: false })
+    .order("updated_at", { ascending: false })
+    .limit(100);
+
+  if (context.profile.organization_id !== null) {
+    query = query.eq("organization_id", context.profile.organization_id);
+  } else if (context.profile.role !== "super_admin") {
+    return [];
+  }
+  if (context.unitIds !== null) {
+    if (context.unitIds.length === 0) return [];
+    query = query.in("kdkmp_id", context.unitIds);
+  }
+
+  const { data, error } = await query;
+  if (error) {
+    const databaseCode = error.code ?? "unknown";
+    console.error("Failed to load daily financial entries.", { databaseCode });
+    if (error.code === "42P01" || error.code === "42703" || error.code === "PGRST205") {
+      throw new Error("Skema Revenue & HPP belum diterapkan. Jalankan docs/ACTUAL_REVENUE_HPP_SUPABASE.sql pada project Supabase yang benar.");
+    }
+    throw new Error(`Data Revenue & HPP tidak dapat dimuat (kode database ${databaseCode}).`);
   }
   return data ?? [];
 }
