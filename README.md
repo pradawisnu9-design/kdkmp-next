@@ -22,6 +22,10 @@ Sebelum memakai menu Input Revenue & HPP, tinjau dan jalankan `docs/ACTUAL_REVEN
 
 Menu Stock Opname menyediakan input, riwayat, dan master barang menggunakan data contoh pada sisi browser. Skema opsional tersedia di `docs/STOCK_OPNAME_SUPABASE.sql`; akses tabel dibatasi ke `service_role` sampai kebijakan tenant-scoped disiapkan.
 
+Menu Pengeluaran menyimpan transaksi beserta bukti gambar pada bucket privat Supabase. Tinjau dan jalankan `docs/PENGELUARAN_SUPABASE.sql` secara manual; bukti menggunakan URL bertanda tangan setelah pemeriksaan akses KDKMP.
+
+Menu Pemasukan Lainnya mencatat penerimaan non-operasional dan bukti transaksinya. Tinjau dan jalankan `docs/PEMASUKAN_LAINNYA_SUPABASE.sql` secara manual untuk menyiapkan tabel dan bucket privat.
+
 Tinjau [panduan deploy dan keamanan](./docs/DEPLOY_VERCEL_FREE.md), terutama prasyarat RLS/GRANT sebelum menggunakan database produksi.
 
 Menu E-Arsip Digital berisi Surat Masuk, Surat Keluar, dan Tambah Dokumen. Daftar surat dapat dicari dan difilter menurut rentang tanggal. File Excel, Word, PowerPoint, dan gambar raster dapat dibuka melalui signed URL privat atau diunduh; dokumen berupa tautan dibuka di sumbernya.

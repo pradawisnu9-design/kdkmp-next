@@ -5,7 +5,6 @@ import { logoutAction } from "@/app/actions/auth";
 const navigation = [
   { href: "/", label: "Ringkasan", glyph: "R" },
   { href: "/tasks", label: "Tugas", glyph: "T" },
-  { href: "/revenue", label: "Input Revenue & HPP", glyph: "Rp" },
   { href: "/links", label: "Link", glyph: "L" },
   { href: "/inbox", label: "Inbox WhatsApp", glyph: "W" },
 ];
@@ -47,6 +46,41 @@ export function AppShell({
               {item.label}
             </Link>
           ))}
+          <div className="hidden px-3 pt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200 lg:block">
+            EBITDA MATRIX
+          </div>
+          <Link
+            href="/revenue"
+            className="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50 transition hover:bg-white/10 lg:ml-3"
+          >
+            <span className="grid size-7 place-items-center rounded-lg bg-white/10 text-xs font-bold">Rp</span>
+            Input Revenue &amp; HPP
+          </Link>
+          <Link
+            href="/pengeluaran"
+            className="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50 transition hover:bg-white/10 lg:ml-3"
+          >
+            <span className="grid size-7 place-items-center rounded-lg bg-white/10">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="1.7">
+                <rect x="3" y="6" width="18" height="13" rx="2" />
+                <path d="M3 10h18m-5 4h2" strokeLinecap="round" />
+                <path d="M7 6V4.5h10V6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            Pengeluaran
+          </Link>
+          <Link
+            href="/pemasukan-lainnya"
+            className="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50 transition hover:bg-white/10 lg:ml-3"
+          >
+            <span className="grid size-7 place-items-center rounded-lg bg-white/10">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="1.7">
+                <rect x="3" y="6" width="18" height="13" rx="2" />
+                <path d="M3 10h18m-5 4h2M12 16V8m-3 3 3-3 3 3" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            Pemasukan Lainnya
+          </Link>
           <div className="hidden px-3 pt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200 lg:block">
             E-Arsip Digital
           </div>

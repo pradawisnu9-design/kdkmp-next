@@ -122,6 +122,35 @@ export type DailyFinancial = {
   updated_at: string;
 };
 
+export type Pengeluaran = {
+  id: string;
+  organization_id: number;
+  kdkmp_id: number;
+  created_by: number;
+  tanggal: string;
+  nominal: number;
+  sumber: string;
+  keterangan: string;
+  bukti_url: string | null;
+  created_at: string;
+};
+
+export type PemasukanLainnya = {
+  id: string;
+  organization_id: number;
+  kdkmp_id: number;
+  created_by: number;
+  tanggal: string;
+  kategori: string;
+  nama_pemasukan: string;
+  sumber: string;
+  deskripsi: string | null;
+  nominal: number;
+  metode_pembayaran: string;
+  bukti_url: string | null;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -149,6 +178,8 @@ export type Database = {
       >;
       documents: Table<ArchiveDocument, Omit<ArchiveDocument, "id">>;
       kdkmp_daily_financials: Table<DailyFinancial, Omit<DailyFinancial, "id">>;
+      pengeluaran: Table<Pengeluaran, Omit<Pengeluaran, "id"> & { id?: string }>;
+      pemasukan_lainnya: Table<PemasukanLainnya, Omit<PemasukanLainnya, "id"> & { id?: string }>;
       whatsapp_sender_mappings: Table<{
         id: number;
         sender_wa_id: string;
