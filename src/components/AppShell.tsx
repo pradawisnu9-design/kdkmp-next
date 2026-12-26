@@ -60,6 +60,21 @@ export function AppShell({
               {item.label}
             </Link>
           ))}
+          <div className="hidden px-3 pt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-200 lg:block">
+            OPERASIONAL / STOK
+          </div>
+          <Link
+            href="/stock-opname"
+            className="flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-emerald-50 transition hover:bg-white/10"
+          >
+            <span className="grid size-7 place-items-center rounded-lg bg-white/10">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="size-4" stroke="currentColor" strokeWidth="1.7">
+                <path d="m3.75 7.25 8.25-4.5 8.25 4.5v9.5L12 21.25l-8.25-4.5v-9.5Z" strokeLinejoin="round" />
+                <path d="m3.9 7.35 8.1 4.4 8.1-4.4M12 11.75v9.1" strokeLinejoin="round" />
+              </svg>
+            </span>
+            Stock Opname
+          </Link>
         </nav>
         <div className="mt-auto hidden border-t border-white/10 p-4 lg:block">
           <div className="truncate text-sm font-semibold">{user.name}</div>

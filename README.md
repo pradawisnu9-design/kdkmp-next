@@ -20,6 +20,8 @@ Tidak ada registrasi publik atau seed database pada project ini. Sebelum memakai
 
 Sebelum memakai menu Input Revenue & HPP, tinjau dan jalankan `docs/ACTUAL_REVENUE_HPP_SUPABASE.sql` secara manual di project Supabase yang benar. Menu tersebut menyimpan satu catatan Actual Revenue dan Actual HPP per unit per tanggal; penginputan ulang untuk tanggal/unit yang sama memperbarui catatan sebelumnya.
 
+Menu Stock Opname menyediakan input, riwayat, dan master barang menggunakan data contoh pada sisi browser. Skema opsional tersedia di `docs/STOCK_OPNAME_SUPABASE.sql`; akses tabel dibatasi ke `service_role` sampai kebijakan tenant-scoped disiapkan.
+
 Tinjau [panduan deploy dan keamanan](./docs/DEPLOY_VERCEL_FREE.md), terutama prasyarat RLS/GRANT sebelum menggunakan database produksi.
 
 Menu E-Arsip Digital berisi Surat Masuk, Surat Keluar, dan Tambah Dokumen. Daftar surat dapat dicari dan difilter menurut rentang tanggal. File Excel, Word, PowerPoint, dan gambar raster dapat dibuka melalui signed URL privat atau diunduh; dokumen berupa tautan dibuka di sumbernya.
